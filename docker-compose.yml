@@ -1,0 +1,36 @@
+services:
+  service-a:
+    build: .
+    command: ["node", "dist/services/service-a/src/index.js"]
+    ports:
+      - "3001:3001"
+
+  service-b:
+    build: .
+    command: ["node", "dist/services/service-b/src/index.js"]
+    ports:
+      - "3002:3002"
+
+  service-c:
+    build: .
+    command: ["node", "dist/services/service-c/src/index.js"]
+    ports:
+      - "3003:3003"
+
+  service-d:
+    build: .
+    command: ["node", "dist/services/service-d/src/index.js"]
+    ports:
+      - "3004:3004"
+
+  envoy:
+    image: envoyproxy/envoy:v1.35-latest
+    depends_on:
+      - service-a
+      - service-b
+      - service-c
+      - service-d
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./envoy/l7-round-robin.yaml:/etc/envoy/envoy.yaml

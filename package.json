@@ -1,0 +1,31 @@
+{
+  "name": "envoy-lab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "service:a": "tsx services/service-a/src/index.ts",
+    "service:b": "tsx services/service-b/src/index.ts",
+    "service:c": "tsx services/service-c/src/index.ts",
+    "service:d": "tsx services/service-d/src/index.ts",
+    "build": "tsc",
+    "services": "npm run service:a & npm run service:b & npm run service:c & npm run service:d",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github-personal:bharat0123/envoy-lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.14",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}
